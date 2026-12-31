@@ -1,7 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('world'),mob=matchMedia('(pointer:coarse)').matches;
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
-let Q=mob?.28:1;const HDR=gl&&gl.getExtension("EXT_color_buffer_float")&&gl.getExtension("EXT_float_blend"); $('quality').value=String(Q);
+// On software WebGL keep the event loop responsive enough to open settings.
+const dbg=gl&&gl.getExtension('WEBGL_debug_renderer_info');
+const softwareGL=!!(dbg&&/swiftshader|llvmpipe|software rasterizer|softpipe|basic render driver/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)));
+let Q=mob||softwareGL?.28:1;const HDR=gl&&gl.getExtension("EXT_color_buffer_float")&&gl.getExtension("EXT_float_blend"); $('quality').value=String(Q);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],norm=a=>a.map(x=>x/Math.hypot(...a));
 const PI=Math.PI,{sin,cos,atan2,asin,random}=Math;
 const head='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n';
@@ -330,7 +333,7 @@ function target(old,w,h,depth=false){
  return {w,h,fb,tex,dp}
 }
 function resize(){
- const d=Math.min(Math.max(devicePixelRatio,Q===1?1.85:1),Q===1?2:1.25,Math.sqrt((Q<.4?9e5:Q<1?26e5:84e5)/(innerWidth*innerHeight)));
+ const d=Math.min(Math.max(devicePixelRatio,Q===1?1.85:1),Q===1?2:1.25,Math.sqrt((Q<.4?(softwareGL?4.1e5:9e5):Q<1?26e5:84e5)/(innerWidth*innerHeight)));
  W=canvas.width=Math.floor(innerWidth*d);H=canvas.height=Math.floor(innerHeight*d);
  scene=target(scene,W,H,true);let m=Q===1?.7:.43;
  mirror=target(mirror,W*m,H*m,true);for(let i=0;i<8;i++)levels[i]=target(levels[i],W/(2<<i),H/(2<<i));
@@ -410,7 +413,7 @@ function draw(frame,ref){
  gl.depthMask(false);gl.enable(gl.BLEND);set(P);
  gl.uniform1f(P.chapter,touring?clock:curr===8?47.75:42+clamp((eye[1]-42)*.118,-6,7));
  const bank=(1-clamp((Math.abs(e[1])-9)/21,0,1))*clamp((e[2]-85)/28,0,1)*clamp((276-e[2])/52,0,1);
- const quality=Q===1?1.14:Q>.4?.44:.125;
+ const quality=Q===1?1.14:Q>.4?.44:softwareGL?.043:.125;
  for(let b of particles){
  let g=b[4];if(g===58&&b[6]===1)continue; if(ref&&(g<81&&g!==14||g===90||g===92||g===93||g===98))continue;
  let d=seen(b,g===91||g===93?6:g===45?10:0);

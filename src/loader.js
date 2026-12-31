@@ -39,7 +39,12 @@ async function init(){
  let slice=await unpack(i);data.set(slice,j);j+=slice.length;$('state').textContent='正在点亮长安  '+Math.round(j/(len*4)*100)+'%';
  }
  const extra=await Promise.all([2,3].map(async i=>{let a=new Image();a.src='data:image/jpeg;base64,'+assets[i];await a.decode();return a}));
- await pic.decode();$('state').textContent='布置灯市与河岸';makeGrid(data);setup(data,pic);dawnTex=texture(0,0,extra[0]);highTex=texture(0,0,extra[1]);controls();jump(0);renderBasis();
+ await pic.decode();$('state').textContent='布置灯市与河岸';makeGrid(data);
+ if(softwareGL){
+  $('state').textContent='正在使用软件渲染，已切至流畅档。建议开启硬件加速。';
+  await new Promise(ok=>setTimeout(ok,150));
+ }
+ setup(data,pic);dawnTex=texture(0,0,extra[0]);highTex=texture(0,0,extra[1]);controls();jump(0);renderBasis();
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形设备已重置，请刷新页面重试。')});requestAnimationFrame(tick)
 }
 init().catch(fail);

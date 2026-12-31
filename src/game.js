@@ -181,9 +181,17 @@ function simulate(dt){
  guide()
  }
 }
+let pendingFrame=null;
 function tick(now){
+ if(pendingFrame){
+  let state=gl.clientWaitSync(pendingFrame,0,0);
+  if(state===gl.TIMEOUT_EXPIRED){requestAnimationFrame(tick);return}
+  gl.deleteSync(pendingFrame);pendingFrame=null;
+ }
+
  const dt=last?clamp((now-last)*.001,0,.12):0;last=now;
  simulate(dt);render();frames++;
+ if(softwareGL){pendingFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
  if(now-report>700){$('stats').textContent='本帧 '+(vis/10000).toFixed(1)+' 万点  ·  '+Math.round(frames*1000/(now-report))+' FPS  ·  '+W+' × '+H;report=now;frames=0}
  if(!ready){ready=true;$('load').style.opacity=0;setTimeout(()=>$('load').hidden=true,500)}
  requestAnimationFrame(tick)

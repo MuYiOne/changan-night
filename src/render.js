@@ -342,6 +342,9 @@ function setup(data,img){
  M=program(meshVS,`in vec3 color,wp;flat in int mat;uniform vec3 eye;out vec4 col;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.11369);q+=dot(q,q.yzx+19.39);return fract((q.x+q.z)*q.y);}
 void main(){
+ // The reflected camera is below y = .129. Clip submerged faces so
+ // the underside of the quay cannot hide the bridge in the mirror pass.
+ if(eye.y<.129&&wp.y<.129)discard;
  if(wp.y>.43&&wp.y<2.5&&((wp.z>163.2&&wp.z<164.47&&wp.x< -25.79&&wp.x> -27.98)||(wp.x> -6.75&&wp.x< -5.23&&wp.z>199.13&&wp.z<200.91)))discard;
  vec3 c=color;vec3 N=normalize(cross(dFdx(wp),dFdy(wp)));vec2 p=abs(N.y)>.64?wp.xz:vec2(abs(N.x)>.65?wp.z:wp.x,wp.y);
  float close=1.-smoothstep(8.,55.,distance(eye,wp));

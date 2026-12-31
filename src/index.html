@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>长安 · 上元夜 ｜ 第一人称行旅</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050b16;color:#fce9ca;user-select:none;overflow:hidden;font:14px system-ui,"Microsoft Yahei",sans-serif}canvas,#load,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(#03071388,transparent 17%,transparent 78%,#03071399)}header,footer,#fly,#recover,#read{position:fixed}header{display:flex;align-items:center;justify-content:space-between;top:max(24px,env(safe-area-inset-top));left:3.2%;right:3.2%;pointer-events:none}h1,h2,nav button,#load b{font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif;font-weight:400}h1{margin:0;display:flex;align-items:center;gap:15px;font-size:33px;letter-spacing:6px;text-shadow:0 2px 14px #000}h1 small{font:12px caSerif,serif;letter-spacing:5px;border-left:1px solid #ffe9be6b;padding:4px 0 4px 16px}.seal{width:26px;height:31px;background:#ab402c;border:1px solid #c77450;display:grid;place-items:center;letter-spacing:0;font-size:19px;border-radius:4px;color:#fff1ca;box-shadow:inset 0 0 0 2px #8f3028;transform:rotate(-4deg)}
+button,select{background:#081223af;color:#f6e6cc;border-radius:24px;border:1px solid #e4c59948;cursor:pointer;font:inherit;transition:.18s;letter-spacing:1px;white-space:nowrap;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;gap:7px;backdrop-filter:blur(14px)}
+button:hover,button.on{border-color:#ffd998a6;background:#563722b5;color:#ffde9f}button:active{transform:scale(.97)}button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}button.ico{width:40px;padding:0}.controls,nav,.row{display:flex;align-items:center;gap:9px}footer{left:50%;bottom:max(25px,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;width:max-content;max-width:96vw;pointer-events:none}nav{border:1px solid #e8ce9c4d;gap:2px;max-width:96vw;margin:auto;width:max-content;background:linear-gradient(#0c1827c7,#060c18ed);padding:5px;border-radius:30px;backdrop-filter:blur(14px);pointer-events:auto;overflow:auto;scrollbar-width:none}nav button{letter-spacing:1px;font-size:16px;background:none;border-color:transparent;backdrop-filter:none;padding:0 14px}nav button.on,#tour{color:#311e11;background:linear-gradient(120deg,#ffedbe,#dfb472);text-shadow:none}#tour.on{background:#943824;color:#ffefcf}#hint,.note{color:#eee1cd;font-size:12px;letter-spacing:2px;text-shadow:0 1px 4px #000,0 0 8px #000}#hint{margin:0 0 15px}#load{background:radial-gradient(ellipse at 50% 100%,#272739,#091428 48%,#060a12);display:grid;place-content:center;text-align:center;z-index:10;transition:opacity .5s}#load b{font-size:44px;letter-spacing:12px}#load p{color:#e9c697;letter-spacing:3px}#load i{margin:16px auto;height:1px;width:75%;background:linear-gradient(90deg,transparent,#ffe6a8,transparent);animation:breath 1.65s ease infinite alternate}@keyframes breath{from{transform:scaleX(.2);opacity:.4}}
+[hidden]{display:none!important}#ui{transition:opacity .3s}body.clean #ui{opacity:0;visibility:hidden}body.clean #recover{opacity:0}body.clean #recover:hover{opacity:.8}#recover{top:20px;right:20px;opacity:.48}body:not(.clean) #recover{display:none}#read{top:83px;right:3%;width:min(355px,94%);max-height:calc(100dvh - 98px);overflow:auto;padding:20px 24px;border:1px solid #e4c59955;border-radius:20px;background:#081225eb;box-shadow:0 8px 50px #02050d8c;backdrop-filter:blur(20px)}#read h2{letter-spacing:3px;margin:0 0 12px}#read p{font-size:13px;color:#c6d1de;line-height:1.85;margin:8px 0 18px}#read button{font-size:13px}select{height:35px;outline:0;background:#152137}.row{justify-content:space-between;margin:14px 0}.note{letter-spacing:0;color:#dbbb8b}#fly{display:none;bottom:106px;left:25px;align-items:center;gap:10px}#fly button{touch-action:none;width:46px;height:46px}#progress{height:2px;position:fixed;bottom:0;left:0;background:#ffda96;box-shadow:0 0 7px #fa4}#clock{font-size:12px;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#ffe8bd}
+@media (pointer:coarse){#fly{display:flex}#hint{font-size:11px;letter-spacing:1px}}
+@media(max-width:850px),(max-height:550px){h1{font-size:23px;letter-spacing:4px;gap:7px}h1 small,.extra,#clock{display:none}.seal{width:21px;height:25px;font-size:15px}header{top:max(13px,env(safe-area-inset-top))}button,button.ico{height:35px;font-size:12px;padding:0 10px}button.ico{width:35px}nav button{font-size:14px;padding:0 12px}footer{bottom:max(12px,env(safe-area-inset-bottom))}#hint{margin-bottom:9px;font-size:11px;letter-spacing:1px}#fly{bottom:92px;left:12px}.controls{gap:5px}#read{top:58px;max-height:calc(100dvh - 65px)}}
+@media(max-height:500px){#hint{display:none}#fly{bottom:64px;gap:6px}#fly button{width:36px;height:36px}footer{bottom:6px}nav{padding:2px}}
+canvas{cursor:crosshair}
+#mode{font-size:12px;letter-spacing:2px;color:#ffdb9c;background:rgba(12,19,29,.65);border:1px solid #fedca36b;text-align:center;padding:6px 13px;border-radius:20px}
+#guide{display:flex;gap:10px;align-items:center;position:fixed;top:max(81px,calc(env(safe-area-inset-top) + 54px));left:3.2%;pointer-events:none;text-shadow:1px 1px 7px black}
+#way{font:14px caSerif,serif;letter-spacing:1px;color:#ffeacd}
+#mark{font-size:18px;color:#ffda90;display:inline-block}
+#aim{pointer-events:none;position:fixed;top:50%;left:50%;height:5px;width:5px;background:#fff2cb;opacity:.81;border-radius:50%;box-shadow:0 0 2px 1px #310e05;transform:translate(-50%,-50%)}
+#toast{position:fixed;top:23%;left:50%;transform:translateX(-50%);padding:9px 19px;border-radius:25px;background:#081324c9;border:1px solid #ffd69766;text-align:center;opacity:0;transition:.22s;pointer-events:none}
+#hint{background:#07132496;backdrop-filter:blur(10px);font-size:13px;letter-spacing:1px;border-radius:26px;padding:10px 17px;margin:0 auto 12px;max-width:94vw;width:fit-content}
+#pad,#actions{display:none}
+body.locked header,body.locked nav,body.locked #hint,body.cinema #guide,body.cinema #aim,body.cinema #hint,body.cinema nav{display:none}
+body.cinema #actions,body.cinema #pad{display:none}body.locked #shade{opacity:.4}body.locked #guide{top:4vh}#read{z-index:4}.row input{accent-color:#ebbb67}
+@media(pointer:coarse){
+ #pad{display:block;position:fixed;left:5vw;bottom:92px;border:1px solid #ffdc9e6e;background:#0813247a;width:115px;height:115px;border-radius:50%;touch-action:none}
+ #knob{display:block;position:absolute;left:34px;top:34px;width:45px;height:45px;background:#ffdeabc2;border-radius:50%;box-shadow:0 2px 14px #1117}
+ #actions{position:fixed;bottom:94px;right:4vw;display:flex;gap:8px;flex-wrap:wrap;max-width:130px;justify-content:flex-end}
+ #actions button{width:51px;height:51px;padding:0;touch-action:none;background:#0b192ac2;user-select:none}
+ body:not(.air) #desc{display:none}
+ #hint{display:none}#guide{top:64px}
+}
+@media(max-width:800px){#guide{top:60px}#read{font-size:12px}#mode{font-size:11px}#way{font-size:12px}}
+@media(max-height:510px){#pad{bottom:60px;transform-origin:left bottom;transform:scale(.83)}#actions{bottom:63px}#actions button{width:42px;height:42px}#guide{top:52px}#hint{display:none}}
+</style>
+<canvas id="world"></canvas>
+<section id="ui">
+<div id="shade"></div>
+<header><h1><span class="seal">唐</span>长安<small id="place">西市灯街</small></h1>
+<div class="controls"><span id="clock"></span>
+<button id="tour"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></svg><span>观影</span></button>
+<button class="ico" id="music" title="原声与音律互动 · M" aria-label="音乐"><svg viewBox="0 0 24 24"><path d="M9 17.5V5L20 3V15.5M9 9L20 7"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button>
+<button class="ico extra" id="full" title="全屏 · F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/></svg></button>
+<button class="ico" id="help" aria-label="漫游指南" title="漫游指南与设置"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.4q-2 1-2 3M12 19h.1"/></svg></button></div></header>
+<footer><div id="hint"></div><nav></nav></footer>
+<div id="guide"><span id="mode"></span><span id="mark">↑</span><span id="way"></span></div>
+<div id="aim"></div><div id="toast"></div>
+<div id="pad"><i id="knob"></i></div>
+<div id="actions"><button id="boost">疾行</button><button id="toggle">飞行</button><button id="desc">降</button><button id="leap">跳</button></div>
+<aside hidden id="read"><h2>上元行旅</h2>
+<p>点击画面进入第一人称，移动鼠标环视，Esc 释放鼠标。WASD 行走，Shift 奔跑，空格跳跃，双击空格切换飞行。</p>
+<p>飞行时按空格上升、Shift 下降、R 加速。按住 C 看近处，滚轮调视角。左键放飞孔明灯，右键放烟花。P 轮换原片机位，数字键切换地点，V 切换飞行，H 隐藏界面，F 全屏。</p>
+<p>触屏用左侧摇杆移动，右手滑动看向四周。沿路标经过栈道和月桥，走进御街。</p>
+<div class="row">画面质量<select id="quality"><option value="0.28">流畅</option><option value="0.58">均衡</option><option value="1">极致</option></select></div>
+<div class="row"><label><input id="bob" type="checkbox" checked>步行起伏</label><label><input id="route" type="checkbox" checked>指路</label><label><input id="steps" type="checkbox" checked>脚步声</label></div>
+<div class="row"><button id="lights">放孔明灯</button><button id="fest">烟花盛典</button></div>
+<div class="row"><button id="hide">隐藏界面</button><button id="expand">切换全屏</button></div>
+<div class="note" id="stats"></div></aside>
+<div id="progress"></div></section>
+<button id="recover" class="ico" aria-label="恢复界面">◉</button>
+<div id="load"><b>长安</b><i></i><p id="state">正在点亮万家灯火</p></div>
+<script>
+const track=new Float32Array(Uint8Array.from(atob('@track'),c=>c.charCodeAt(0)).buffer),bins=@bins;
+const assets=['@asset0','@asset1','@asset2','@asset3'];
+@js
+</script></html>
